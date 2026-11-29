@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>समाचार हब — एक क्लिक में हिंदी खबरें</title>
+  <meta name="theme-color" content="#b91c1c" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-title" content="समाचार हब" />
+  <link id="app-icon" rel="icon" type="image/svg+xml" />
+  <link id="apple-icon" rel="apple-touch-icon" />
+  <link id="pwa-manifest" rel="manifest" />
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+      --accent: #b91c1c;
+      --accent-dark: #991b1b;
+      --border: #e2e8f0;
+      --chip-bg: #fef2f2;
+      --chip-text: #991b1b;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans Devanagari", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      padding-bottom: 40px;
+    }
+    header {
+      background: linear-gradient(135deg, var(--accent), var(--accent-dark));
+      color: #fff;
+      padding: 20px 16px;
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.12);
+    }
+    .wrap {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 0 16px;
+    }
+    header .wrap { padding: 0; }
+    .top-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    h1 { font-size: 1.45rem; font-weight: 700; }
+    .sub { font-size: 0.9rem; opacity: 0.92; margin-top: 2px; }
+    .hero-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: #fff;
+      color: var(--accent-dark);
+      text-decoration: none;
+      font-weight: 700;
+      padding: 10px 16px;
+      border-radius: 10px;
+      font-size: 0.95rem;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.15);
+    }
+    .hero-btn:hover { background: #fff5f5; }
+    .search-box {
+      margin-top: 18px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px;
+      box-shadow: 0 1px 4px rgba(0,0,0,0.04);
+    }
+    .search-row {
+      display: flex;
+      gap: 8px;
+    }
+    input[type="search"] {
+      flex: 1;
+      padding: 11px 14px;
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      font-size: 1rem;
+      outline: none;
+    }
+    input[type="search"]:focus { border-color: var(--accent); }
+    button.go-btn {
+      background: var(--accent);
+      color: #fff;
+      border: none;
+      padding: 0 18px;
+      border-radius: 10px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      cursor: pointer;
+    }
+    button.go-btn:hover { background: var(--accent-dark); }
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 12px;
+    }
+    .chip {
+      background: var(--chip-bg);
+      color: var(--chip-text);
+      border: 1px solid #fecaca;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+    }
+    .chip:hover { background: #fee2e2; }
+    section { margin-top: 24px; }
+    h2 {
+      font-size: 1.1rem;
+      margin-bottom: 12px;
+      color: var(--text);
+      border-left: 4px solid var(--accent);
+      padding-left: 10px;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+      gap: 12px;
+    }
+    .card {
+      display: block;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      text-decoration: none;
+      color: inherit;
+      transition: transform 0.12s ease, box-shadow 0.12s ease, border-color 0.12s ease;
+    }
+    .card:hover {
+      transform: translateY(-2px);
+      border-color: #fca5a5;
+      box-shadow: 0 6px 16px rgba(15, 23, 42, 0.08);
+    }
+    .card-title { font-weight: 700; font-size: 1rem; color: var(--text); }
+    .card-desc { font-size: 0.83rem; color: var(--muted); margin-top: 4px; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap">
+      <div class="top-bar">
+        <div>
+          <h1>समाचार हब</h1>
+          <div class="sub">झारखंड • रामगढ़ • भारत • एशिया — एक क्लिक में हिंदी खबरें</div>
+        </div>
+        <a class="hero-btn" href="https://news.google.com/topics/CAAqJggKIiBDQkFTRWdvSUwyMHZNRFZxYUdjU0FtdHZHZ0pMVWlnQVAB?hl=hi&gl=IN&ceid=IN%3Ahi" target="_blank" rel="noopener">
+          टॉप हेडलाइंस खोलें
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <div class="search-box">
+      <form class="search-row" id="searchForm">
+        <input type="search" id="newsQuery" placeholder="कोई भी विषय खोजें (जैसे: रामगढ़, झारखंड, चुनाव, क्रिकेट)..." required />
+        <button type="submit" class="go-btn">खोजें</button>
+      </form>
+      <div class="chips">
+        <a class="chip" href="https://news.google.com/search?q=%E0%A4%B0%E0%A4%BE%E0%A4%AE%E0%A4%97%E0%A5%9D+when%3A1d&hl=hi&gl=IN&ceid=IN%3Ahi" target="_blank" rel="noopener">रामगढ़ (आज)</a>
+        <a class="chip" href="https://news.google.com/search?q=%E0%A4%9D%E0%A4%BE%E0%A4%B0%E0%A4%96%E0%A4%82%E0%A4%A1+when%3A1d&hl=hi&gl=IN&ceid=IN%3Ahi" target="_blank" rel="noopener">झारखंड (आज)</a>
+        <a class="chip" href="https://news.google.com/search?q=%E0%A4%AD%E0%A4%BE%E0%A4%B0%E0%A4%A4+%E0%A4%B8%E0%A4%AE%E0%A4%BE%E0%A4%9A%E0%A4%BE%E0%A4%B0+when%3A1d&hl=hi&gl=IN&ceid=IN%3Ahi" target="_blank" rel="noopener">राष्ट्रीय खबरें</a>
+        <a class="chip" href="https://news.google.com/search?q=%E0%A4%8F%E0%A4%B6%E0%A4%BF%E0%A4%AF%E0%A4%BE+%E0%A4%B8%E0%A4%AE%E0%A4%BE%E0%A4%9A%E0%A4%BE%E0%A4%B0+when%3A1d&hl=hi&gl=IN&ceid=IN%3Ahi" target="_blank" rel="noopener">एशिया व विदेश</a>
+        <a class="chip" href="https://news.google.com/search?q=%E0%A4%95%E0%A5%8D%E0%A4%B0%E0%A4%BF%E0%A4%95%E0%A5%87%E0%A4%9F+when%3A1d&hl=hi&gl=IN&ceid=IN%3Ahi" target="_blank" rel="noopener">क्रिकेट</a>
+      </div>
+    </div>
+
+    <section>
+      <h2>झारखंड और रामगढ़</h2>
+      <div class="grid">
+        <a class="card" href="https://www.prabhatkhabar.com/state/jharkhand/ramgarh" target="_blank" rel="noopener">
+          <div class="card-title">Prabhat Khabar — रामगढ़</div>
+          <div class="card-desc">रामगढ़ व आसपास की स्थानीय खबरें</div>
+        </a>
+        <a class="card" href="https://www.prabhatkhabar.com/state/jharkhand" target="_blank" rel="noopener">
+          <div class="card-title">Prabhat Khabar — झारखंड</div>
+          <div class="card-desc">पूरे झारखंड राज्य की ताज़ा अपडेट्स</div>
+        </a>
+        <a class="card" href="https://www.livehindustan.com/jharkhand/ramgarh" target="_blank" rel="noopener">
+          <div class="card-title">Live Hindustan — रामगढ़</div>
+          <div class="card-desc">रामगढ़ जिले की क्षेत्रीय रिपोर्ट्स</div>
+        </a>
+        <a class="card" href="https://hindi.news18.com/jharkhand/" target="_blank" rel="noopener">
+          <div class="card-title">News18 हिंदी — झारखंड</div>
+          <div class="card-desc">झारखंड की ब्रेकिंग व वीडियो न्यूज़</div>
+        </a>
+      </div>
+    </section>
+
+    <section>
+      <h2>देश / राष्ट्रीय</h2>
+      <div class="grid">
+        <a class="card" href="https://www.bhaskar.com/national/" target="_blank" rel="noopener">
+          <div class="card-title">Dainik Bhaskar</div>
+          <div class="card-desc">राष्ट्रीय व राज्यीय मुख्य समाचार</div>
+        </a>
+        <a class="card" href="https://www.amarujala.com/india-news" target="_blank" rel="noopener">
+          <div class="card-title">Amar Ujala</div>
+          <div class="card-desc">भारत की दिनभर की बड़ी खबरें</div>
+        </a>
+        <a class="card" href="https://www.aajtak.in/" target="_blank" rel="noopener">
+          <div class="card-title">Aaj Tak</div>
+          <div class="card-desc">ताज़ा खबरें व लाइव अपडेट्स</div>
+        </a>
+        <a class="card" href="https://khabar.ndtv.com/" target="_blank" rel="noopener">
+          <div class="card-title">NDTV India</div>
+          <div class="card-desc">देश-दुनिया की प्रमुख रिपोर्ट्स</div>
+        </a>
+      </div>
+    </section>
+
+    <section>
+      <h2>एशिया और विदेश</h2>
+      <div class="grid">
+        <a class="card" href="https://www.bbc.com/hindi" target="_blank" rel="noopener">
+          <div class="card-title">BBC Hindi</div>
+          <div class="card-desc">एशिया व अंतर्राष्ट्रीय विश्लेषण</div>
+        </a>
+        <a class="card" href="https://www.dw.com/hi/%E0%A4%B8%E0%A4%AE%E0%A4%BE%E0%A4%9A%E0%A4%BE%E0%A4%B0/s-10256" target="_blank" rel="noopener">
+          <div class="card-title">DW हिंदी</div>
+          <div class="card-desc">वैश्विक व एशियाई घटनाक्रम</div>
+        </a>
+        <a class="card" href="https://www.aajtak.in/world" target="_blank" rel="noopener">
+          <div class="card-title">Aaj Tak — विश्व</div>
+          <div class="card-desc">विदेश व पड़ोसी देशों की खबरें</div>
+        </a>
+        <a class="card" href="https://www.jagran.com/world.html" target="_blank" rel="noopener">
+          <div class="card-title">Dainik Jagran — विश्व</div>
+          <div class="card-desc">अंतर्राष्ट्रीय समाचार संकलन</div>
+        </a>
+      </div>
+    </section>
+
+    <section>
+      <h2>बिज़नेस और क्रिकेट</h2>
+      <div class="grid">
+        <a class="card" href="https://hindi.moneycontrol.com/" target="_blank" rel="noopener">
+          <div class="card-title">Moneycontrol हिंदी</div>
+          <div class="card-desc">बाज़ार, अर्थव्यवस्था व बिज़नेस</div>
+        </a>
+        <a class="card" href="https://www.espncricinfo.com/cricket-news" target="_blank" rel="noopener">
+          <div class="card-title">ESPNcricinfo</div>
+          <div class="card-desc">लाइव स्कोर व क्रिकेट खबरें</div>
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    (function setupPWA() {
+      const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 192 192"><rect width="192" height="192" rx="36" fill="#b91c1c"/><text x="96" y="122" font-size="84" font-family="sans-serif" font-weight="bold" fill="#ffffff" text-anchor="middle">स</text></svg>`;
+      const iconUrl = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg);
+      document.getElementById("app-icon").href = iconUrl;
+      document.getElementById("apple-icon").href = iconUrl;
+
+      const manifest = {
+        name: "समाचार हब",
+        short_name: "समाचार हब",
+        start_url: "./",
+        display: "standalone",
+        background_color: "#f8fafc",
+        theme_color: "#b91c1c",
+        icons: [{ src: iconUrl, sizes: "192x192", type: "image/svg+xml" }]
+      };
+      const blob = new Blob([JSON.stringify(manifest)], { type: "application/manifest+json" });
+      document.getElementById("pwa-manifest").href = URL.createObjectURL(blob);
+    })();
+
+    document.getElementById("searchForm").addEventListener("submit", function (e) {
+      e.preventDefault();
+      const q = document.getElementById("newsQuery").value.trim();
+      if (!q) return;
+      const url = "https://news.google.com/search?q=" + encodeURIComponent(q + " when:1d") + "&hl=hi&gl=IN&ceid=IN%3Ahi";
+      window.open(url, "_blank", "noopener");
+    });
+  </script>
+</body>
+</html>
+
